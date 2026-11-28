@@ -1,6 +1,6 @@
-# Azure Governance with the NIST Cybersecurity Framework
+# Implementing Governance and Security Hardening
 
-**RBAC, Azure Policy and Cost Management budgets on one resource group**
+**Azure RBAC, Azure Policy and Cost Management budgets mapped to the NIST Cybersecurity Framework**
 
 [Watch the 4-minute walkthrough on Loom](https://www.loom.com/share/f1a71965c3be4a1684d708f59747fd54)
 
@@ -24,8 +24,8 @@ Each of these is a security and cost risk. This lab puts three controls on one r
 | New users should not be able to change anything | Assigned the built-in **Reader** role to Junior Developer, scoped to the resource group only | Protect | [Create attempt denied](screenshots/05-junior-dev-create-denied.png) with error code **AuthorizationFailed** |
 | Stop oversized, costly VMs | Assigned the built-in **Allowed virtual machine size SKUs** policy as **Restrict-VM-Sizes**, allowing only **Standard_B1s** | Protect | [VM validation failed](screenshots/10-vm-validation-failed-policy.png) for Standard_D2nls_v6 with **RequestDisallowedByPolicy** |
 | Catch spend before it becomes a surprise bill | Created **Monthly-Lab-Budget** at **$50** with alerts at **80% actual ($40)** and **100% forecasted ($50)** | Detect | [Budget alert conditions](screenshots/12-budget-alert-conditions.png) show both thresholds and an email recipient |
-| Someone acts when spend crosses a line | Budget alerts send an email to the admin | Respond | Same budget configuration. No alert fired during the lab because spend stayed at $0 |
-| Leave no billable resources behind | Deleted the resource group after testing | Recover (cleanup only) | [Resource group deleted](screenshots/13-cleanup-rg-deleted.png) and [no longer found](screenshots/14-cleanup-rg-not-found.png) |
+| Someone acts when spend crosses a line | Budget alerts send an email to the admin | Respond | [Budget in place](screenshots/12-budget-alert-conditions.png) with the actual-cost and forecasted alerts set to email the admin |
+| Leave no billable resources or unused accounts behind | Deleted the resource group and the Junior Developer user after testing | Recover (cleanup only) | [Resource group deleted](screenshots/13-cleanup-rg-deleted.png), [no longer found](screenshots/14-cleanup-rg-not-found.png) and [user deleted](screenshots/15-cleanup-user-deleted.png) |
 
 **Scope:** 1 resource group in East US, 1 test user, 1 role assignment, 1 policy assignment, 1 budget with 2 alert conditions, and 2 live denial tests. Total cost: $0.
 
@@ -135,7 +135,7 @@ The two alerts do different jobs:
 - **The actual-cost alert** fires after money has already been spent.
 - **The forecasted alert** warns when Azure predicts the month will go over budget. That gives earlier notice.
 
-A budget only sends alerts. It does not stop or shut down resources.
+Spending was kept low on purpose, so neither threshold was reached during the lab. The goal was to have the budget and both alerts in place before any real spending happens. A budget only sends alerts. It does not stop or shut down resources.
 
 ### Step 9: Clean up
 
@@ -147,7 +147,9 @@ Reopening the resource group returned **404, Resource group 'rg-lab05-gov-timoth
 
 ![Resource group not found](screenshots/14-cleanup-rg-not-found.png)
 
-To finish cleanup, delete the **Junior Developer** user in Microsoft Entra ID, since users are not part of the resource group.
+Users live in Microsoft Entra ID, not in the resource group, so deleting the group does not remove them. I deleted the **Junior Developer** user separately so no unused test account was left behind.
+
+![Junior Developer user deleted](screenshots/15-cleanup-user-deleted.png)
 
 ## Troubleshooting
 
@@ -161,7 +163,7 @@ To finish cleanup, delete the **Junior Developer** user in Microsoft Entra ID, s
 - Understanding the difference between RBAC (who can act) and Azure Policy (what can be deployed)
 - Setting up cost monitoring with actual and forecasted budget alerts
 - Mapping cloud controls to the NIST Cybersecurity Framework
-- Cleaning up lab resources to avoid ongoing cost
+- Cleaning up lab resources and test accounts to avoid ongoing cost and leftover access
 
 ## What I Would Add Next
 
