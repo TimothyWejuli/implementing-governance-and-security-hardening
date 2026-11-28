@@ -14,7 +14,7 @@ When a new team member gets access to a cloud subscription, three things can go 
 2. **Expensive resources.** Without guardrails, anyone with create rights can spin up a large VM that costs far more than the project needs.
 3. **Surprise bills.** If nobody is watching spend, a forgotten resource can run for weeks before anyone notices.
 
-Each of these is a security and cost risk. This lab puts three controls on one resource group so that a new user can look but not touch, only approved VM sizes can be deployed, and the admin gets an email before spending gets out of hand. Each control is tested and mapped to a function of the NIST Cybersecurity Framework (CSF).
+Each of these is a security and cost risk. This lab puts three controls on one resource group so that a new user can look but not touch, only approved VM sizes can be deployed, and the admin gets an email before spending gets out of hand. Each control is put in place, verified in the portal and mapped to a function of the NIST Cybersecurity Framework (CSF).
 
 ## How This Lab Solves It
 
@@ -27,7 +27,7 @@ Each of these is a security and cost risk. This lab puts three controls on one r
 | Someone acts when spend crosses a line | Budget alerts send an email to the admin | Respond | [Budget in place](screenshots/12-budget-alert-conditions.png) with the actual-cost and forecasted alerts set to email the admin |
 | Leave no billable resources or unused accounts behind | Deleted the resource group and the Junior Developer user after testing | Recover (cleanup only) | [Resource group deleted](screenshots/13-cleanup-rg-deleted.png), [no longer found](screenshots/14-cleanup-rg-not-found.png) and [user deleted](screenshots/15-cleanup-user-deleted.png) |
 
-**Scope:** 1 resource group in East US, 1 test user, 1 role assignment, 1 policy assignment, 1 budget with 2 alert conditions, and 2 live denial tests. Total cost: $0.
+**Scope:** 1 resource group in East US, 1 test user, 1 role assignment, 1 policy assignment, 1 budget with 2 alert conditions, and 2 live denial tests. The budget showed $0.00 in spend.
 
 ## Tools Used
 
@@ -99,7 +99,7 @@ On the assignment details page, the **Allowed Size SKUs** parameter is set to `[
 
 ![Restrict-VM-Sizes assignment with parameter](screenshots/08-policy-assignment-parameters.png)
 
-The Assignments list confirms that Restrict-VM-Sizes is scoped to the resource group. The other entry, ASC Default, is the subscription's default Microsoft Defender for Cloud initiative and was not part of this lab.
+The Assignments list confirms that Restrict-VM-Sizes is scoped to the resource group. The other entry, ASC Default, is assigned automatically by Microsoft Defender for Cloud and was not part of this lab.
 
 ![Policy assignments list](screenshots/09-policy-assignment-list.png)
 
